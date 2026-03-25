@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>国科软件</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Microsoft YaHei', 'JetBrains Mono', monospace;
+      background: #0f0f0f;
+      color: #eaeaea;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    header h1 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #e94560;
+      text-shadow: 0 0 20px rgba(233, 69, 96, 0.3);
+    }
+
+    header p {
+      color: #a0a0a0;
+      font-size: 12px;
+      margin-top: 8px;
+    }
+
+    .header-actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .login-form {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .login-form input {
+      padding: 6px 10px;
+      background: #0f0f0f;
+      border: 1px solid #2a2a4a;
+      border-radius: 4px;
+      color: #eaeaea;
+      font-family: inherit;
+      font-size: 12px;
+    }
+
+    .login-form input:focus {
+      outline: none;
+      border-color: #e94560;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .user-info span {
+      color: #a0a0a0;
+      font-size: 12px;
+    }
+
+    .btn-logout {
+      padding: 6px 12px;
+      background: transparent;
+      border: 1px solid #666;
+      color: #a0a0a0;
+      border-radius: 4px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-logout:hover {
+      border-color: #e94560;
+      color: #e94560;
+    }
+
+    .upload-section {
+      background: #1a1a2e;
+      border: 1px solid #2a2a4a;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 32px;
+    }
+
+    .upload-section h2 {
+      font-size: 16px;
+      color: #eaeaea;
+      margin-bottom: 16px;
+    }
+
+    .upload-area {
+      border: 2px dashed #2a2a4a;
+      border-radius: 8px;
+      padding: 32px;
+      text-align: center;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .upload-area:hover {
+      border-color: #e94560;
+      background: rgba(233, 69, 96, 0.05);
+    }
+
+    .upload-area.drag-over {
+      border-color: #e94560;
+      background: rgba(233, 69, 96, 0.1);
+      transform: scale(1.01);
+    }
+
+    .upload-area input[type="file"] {
+      display: none;
+    }
+
+    .upload-icon {
+      font-size: 40px;
+      margin-bottom: 12px;
+    }
+
+    .upload-text {
+      color: #a0a0a0;
+      font-size: 14px;
+    }
+
+    .selected-file {
+      color: #e94560;
+      font-size: 14px;
+      margin-top: 8px;
+      word-break: break-all;
+    }
+
+    .form-group {
+      margin-top: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      color: #a0a0a0;
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 14px;
+      background: #0f0f0f;
+      border: 1px solid #2a2a4a;
+      border-radius: 6px;
+      color: #eaeaea;
+      font-family: inherit;
+      font-size: 14px;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #e94560;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 60px;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn:hover {
+      transform: scale(1.02);
+    }
+
+    .btn-primary {
+      background: #e94560;
+      color: #fff;
+      margin-top: 16px;
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background: #d63a52;
+      box-shadow: 0 4px 20px rgba(233, 69, 96, 0.3);
+    }
+
+    .btn-primary:disabled {
+      background: #555;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .list-section h2 {
+      font-size: 16px;
+      margin-bottom: 16px;
+      color: #eaeaea;
+    }
+
+    .software-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .software-card {
+      background: #1a1a2e;
+      border: 1px solid #2a2a4a;
+      border-radius: 12px;
+      padding: 20px;
+      transition: all 0.2s;
+    }
+
+    .software-card:hover {
+      border-color: #e94560;
+      box-shadow: 0 0 20px rgba(233, 69, 96, 0.1);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+
+    .card-header h3 {
+      font-size: 16px;
+      color: #eaeaea;
+      word-break: break-word;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+      margin-left: 12px;
+    }
+
+    .btn-small {
+      padding: 6px 12px;
+      font-size: 12px;
+    }
+
+    .btn-download {
+      background: #e94560;
+      color: #fff;
+    }
+
+    .btn-download:hover {
+      background: #d63a52;
+    }
+
+    .btn-delete {
+      background: transparent;
+      border: 1px solid #e94560;
+      color: #e94560;
+    }
+
+    .btn-delete:hover {
+      background: #e94560;
+      color: #fff;
+    }
+
+    .card-description {
+      font-size: 13px;
+      color: #a0a0a0;
+      margin-bottom: 12px;
+      word-break: break-word;
+    }
+
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 12px;
+      color: #666;
+    }
+
+    .card-meta span {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: #666;
+    }
+
+    .empty-state-icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+    }
+
+    .empty-state p {
+      font-size: 14px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 4px;
+      background: #2a2a4a;
+      border-radius: 2px;
+      margin-top: 16px;
+      overflow: hidden;
+      display: none;
+    }
+
+    .progress-bar.active {
+      display: block;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #e94560;
+      width: 0%;
+      transition: width 0.3s;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 20px 16px;
+      }
+
+      .card-header {
+        flex-direction: column;
+      }
+
+      .card-actions {
+        margin-left: 0;
+        margin-top: 12px;
+        width: 100%;
+      }
+
+      .card-actions .btn {
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>国科软件内部分享</h1>
+      <p>// local network file sharing</p>
+      <div class="header-actions" id="headerActions"></div>
+    </header>
+
+    <section class="upload-section" id="uploadSection" style="display:none;">
+      <h2>Upload Software</h2>
+      <div class="upload-area" id="uploadArea">
+        <div class="upload-icon">+</div>
+        <p class="upload-text">Drop file here or click to select</p>
+        <p class="selected-file" id="selectedFile"></p>
+        <input type="file" id="fileInput">
+      </div>
+      <div class="progress-bar" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <form id="uploadForm">
+        <div class="form-group">
+          <label for="nameInput">Name *</label>
+          <input type="text" id="nameInput" placeholder="Software name" required>
+        </div>
+        <div class="form-group">
+          <label for="descInput">Description</label>
+          <textarea id="descInput" placeholder="Optional description..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" id="uploadBtn">Upload</button>
+      </form>
+    </section>
+
+    <section class="list-section">
+      <h2>Software Library</h2>
+      <div class="software-list" id="softwareList">
+        <div class="empty-state">
+          <div class="empty-state-icon">[ ]</div>
+          <p>No software uploaded yet</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const uploadArea = document.getElementById('uploadArea');
+    const fileInput = document.getElementById('fileInput');
+    const selectedFile = document.getElementById('selectedFile');
+    const uploadForm = document.getElementById('uploadForm');
+    const nameInput = document.getElementById('nameInput');
+    const descInput = document.getElementById('descInput');
+    const uploadBtn = document.getElementById('uploadBtn');
+    const softwareList = document.getElementById('softwareList');
+    const progressBar = document.getElementById('progressBar');
+    const progressFill = document.getElementById('progressFill');
+    const uploadSection = document.getElementById('uploadSection');
+    const headerActions = document.getElementById('headerActions');
+
+    let selectedFileData = null;
+    let isLoggedIn = false;
+
+    // Check auth status via API
+    async function checkAuth() {
+      try {
+        const res = await fetch('/api/auth/check');
+        const data = await res.json();
+        return data.authenticated;
+      } catch {
+        return false;
+      }
+    }
+
+    // Render header actions based on auth state
+    async function renderAuthUI() {
+      isLoggedIn = await checkAuth();
+      if (isLoggedIn) {
+        headerActions.innerHTML = `
+          <div class="user-info">
+            <span>Welcome, Gavin</span>
+            <button class="btn-logout" onclick="logout()">Logout</button>
+          </div>
+        `;
+        uploadSection.style.display = 'block';
+      } else {
+        headerActions.innerHTML = `
+          <form class="login-form" onsubmit="login(event)">
+            <input type="text" id="loginUser" placeholder="Username" required>
+            <input type="password" id="loginPass" placeholder="Password" required>
+            <button type="submit" class="btn btn-small btn-download">Login</button>
+          </form>
+        `;
+        uploadSection.style.display = 'none';
+      }
+    }
+
+    // Login
+    async function login(e) {
+      e.preventDefault();
+      const username = document.getElementById('loginUser').value;
+      const password = document.getElementById('loginPass').value;
+
+      try {
+        const res = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+
+        if (res.ok) {
+          renderAuthUI();
+          renderList();
+        } else {
+          alert('Invalid credentials');
+        }
+      } catch (err) {
+        alert('Login failed: ' + err.message);
+      }
+    }
+
+    // Logout
+    async function logout() {
+      try {
+        await fetch('/api/logout', { method: 'POST' });
+        renderAuthUI();
+        renderList();
+      } catch (err) {
+        alert('Logout failed: ' + err.message);
+      }
+    }
+
+    // Format file size
+    function formatSize(bytes) {
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+      if (bytes < 1024 * 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+      return (bytes / (1024 * 1024 * 1024)).toFixed(2) + ' GB';
+    }
+
+    // Format date
+    function formatDate(isoString) {
+      const date = new Date(isoString);
+      return date.toLocaleDateString('zh-CN', {
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+    }
+
+    // Escape HTML
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // Render software list
+    async function renderList() {
+      try {
+        const res = await fetch('/api/software');
+        const software = await res.json();
+
+        if (!software || software.length === 0) {
+          softwareList.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-state-icon">[ ]</div>
+              <p>No software uploaded yet</p>
+            </div>
+          `;
+          return;
+        }
+
+        softwareList.innerHTML = software.map(item => `
+          <div class="software-card">
+            <div class="card-header">
+              <h3>${escapeHtml(item.name)}</h3>
+              <div class="card-actions">
+                <button class="btn btn-small btn-download" onclick="downloadSoftware('${item.id}')">Download</button>
+                ${isLoggedIn ? `<button class="btn btn-small btn-delete" onclick="deleteSoftware('${item.id}')">Delete</button>` : ''}
+              </div>
+            </div>
+            ${item.description ? `<p class="card-description">${escapeHtml(item.description)}</p>` : ''}
+            <div class="card-meta">
+              <span>File: ${escapeHtml(item.filename)}</span>
+              <span>Size: ${formatSize(item.size)}</span>
+              <span>Uploaded: ${formatDate(item.uploadDate)}</span>
+              <span>Downloads: ${item.downloadCount || 0}</span>
+            </div>
+          </div>
+        `).join('');
+      } catch (err) {
+        console.error('Failed to load software list:', err);
+      }
+    }
+
+    // Upload area events
+    uploadArea.addEventListener('click', () => fileInput.click());
+
+    uploadArea.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      uploadArea.classList.add('drag-over');
+    });
+
+    uploadArea.addEventListener('dragleave', () => {
+      uploadArea.classList.remove('drag-over');
+    });
+
+    uploadArea.addEventListener('drop', (e) => {
+      e.preventDefault();
+      uploadArea.classList.remove('drag-over');
+      const file = e.dataTransfer.files[0];
+      if (file) {
+        handleFileSelect(file);
+      }
+    });
+
+    fileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        handleFileSelect(file);
+      }
+    });
+
+    function handleFileSelect(file) {
+      selectedFileData = file;
+      selectedFile.textContent = file.name;
+      // Auto-fill name with file name without extension
+      const nameWithoutExt = file.name.replace(/\.[^.]+$/, '');
+      if (!nameInput.value.trim()) {
+        nameInput.value = nameWithoutExt;
+      }
+    }
+
+    // Form submit
+    uploadForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      if (!selectedFileData) {
+        alert('Please select a file first');
+        return;
+      }
+
+      const name = nameInput.value.trim();
+      if (!name) {
+        alert('Please enter a name');
+        return;
+      }
+
+      uploadBtn.disabled = true;
+      progressBar.classList.add('active');
+      progressFill.style.width = '0%';
+
+      const formData = new FormData();
+      formData.append('name', name);
+      formData.append('description', descInput.value.trim());
+      formData.append('file', selectedFileData);
+
+      try {
+        const xhr = new XMLHttpRequest();
+
+        xhr.upload.addEventListener('progress', (e) => {
+          if (e.lengthComputable) {
+            const percent = (e.loaded / e.total) * 100;
+            progressFill.style.width = percent + '%';
+          }
+        });
+
+        xhr.onload = async () => {
+          if (xhr.status === 200) {
+            // Reset form
+            uploadForm.reset();
+            selectedFile.textContent = '';
+            selectedFileData = null;
+            progressFill.style.width = '100%';
+
+            setTimeout(() => {
+              progressBar.classList.remove('active');
+              progressFill.style.width = '0%';
+            }, 500);
+
+            renderList();
+          } else {
+            const err = await xhr.responseText();
+            alert('Upload failed: ' + err);
+          }
+          uploadBtn.disabled = false;
+        };
+
+        xhr.onerror = () => {
+          alert('Upload failed');
+          uploadBtn.disabled = false;
+          progressBar.classList.remove('active');
+        };
+
+        xhr.open('POST', '/api/upload');
+        xhr.send(formData);
+      } catch (err) {
+        alert('Upload failed: ' + err.message);
+        uploadBtn.disabled = false;
+        progressBar.classList.remove('active');
+      }
+    });
+
+    // Download
+    window.downloadSoftware = function(id) {
+      window.location.href = `/api/download/${id}`;
+    };
+
+    // Delete
+    window.deleteSoftware = async function(id) {
+      if (!confirm('Delete this software?')) return;
+
+      try {
+        const res = await fetch(`/api/software/${id}`, { method: 'DELETE' });
+        if (res.ok) {
+          renderList();
+        } else {
+          alert('Delete failed');
+        }
+      } catch (err) {
+        alert('Delete failed: ' + err.message);
+      }
+    };
+
+    // Initial load
+    renderAuthUI();
+    renderList();
+  </script>
+</body>
+</html>
